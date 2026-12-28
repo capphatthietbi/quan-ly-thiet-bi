@@ -2567,48 +2567,48 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
             }
         };
 
+        // Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435
+        const lxToasts = []; let lxOpen = false;
+        function lxLayout() {
+            let off = 0;
+            [...lxToasts].reverse().forEach((t, i) => {
+                const st = t.el.style;
+                st.setProperty('--y', (lxOpen ? off : i * 11) + 'px');
+                st.setProperty('--s', lxOpen ? 1 : 1 - i * 0.055);
+                st.zIndex = 20 - i;
+                t.el.classList.toggle('is-back', !lxOpen && i > 0);
+                off += t.el.offsetHeight + 8;
+            });
+            document.getElementById('toastContainer').style.height = lxToasts.length ? (lxOpen ? off : lxToasts[lxToasts.length - 1].el.offsetHeight + 22) + 'px' : '0';
+        }
+        function lxDismiss(t) {
+            const i = lxToasts.indexOf(t); if (i < 0) return;
+            lxToasts.splice(i, 1); clearTimeout(t.tm);
+            t.el.classList.add('is-out'); setTimeout(() => t.el.remove(), 260); lxLayout();
+        }
+        function lxPause(v) {
+            if (lxOpen === v) return; lxOpen = v;
+            const box = document.getElementById('toastContainer'); box.classList.toggle('is-paused', v);
+            lxToasts.forEach(t => {
+                if (v) { clearTimeout(t.tm); t.left = Math.max(500, t.left - (Date.now() - t.t0)); }
+                else { t.t0 = Date.now(); t.tm = setTimeout(() => lxDismiss(t), t.left); }
+            });
+            lxLayout();
+        }
         window.showToast = function(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-
-            let bgStyle = 'bg-slate-900 text-white border-slate-700';
-            let icon = '<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>';
-
-            if (type === 'success') {
-                bgStyle = 'bg-emerald-900 text-white border-emerald-700';
-                icon = '<i class="fa-solid fa-circle-check text-emerald-300 text-lg"></i>';
-            } else if (type === 'error') {
-                bgStyle = 'bg-red-900 text-white border-red-700';
-                icon = '<i class="fa-solid fa-triangle-exclamation text-red-300 text-lg"></i>';
-            } else if (type === 'warning') {
-                bgStyle = 'bg-amber-900 text-white border-amber-700';
-                icon = '<i class="fa-solid fa-triangle-exclamation text-amber-300 text-lg"></i>';
-            }
-
-            toast.className = `${bgStyle} border p-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-semibold toast-animate pointer-events-auto`;
-
-            // Dùng textContent để thông báo không được diễn giải thành HTML.
-            const iconHolder = document.createElement('span');
-            iconHolder.innerHTML = icon;
-
-            const messageHolder = document.createElement('span');
-            messageHolder.className = 'flex-1 leading-tight';
-            messageHolder.textContent = String(message ?? '');
-
-            const closeButton = document.createElement('button');
-            closeButton.className = 'text-gray-400 hover:text-white font-bold ml-2';
-            closeButton.textContent = '✕';
-            closeButton.onclick = () => toast.remove();
-
-            toast.appendChild(iconHolder);
-            toast.appendChild(messageHolder);
-            toast.appendChild(closeButton);
-
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                if (toast.parentElement) toast.remove();
-            }, 5000);
+            const box = document.getElementById('toastContainer');
+            if (!box.dataset.lx) { box.dataset.lx = 1; box.addEventListener('pointerenter', () => lxPause(true)); box.addEventListener('pointerleave', () => lxPause(false)); }
+            const el = document.createElement('div');
+            el.className = 'lx-t is-in ' + type; el.setAttribute('role', 'status');
+            const mark = type === 'error' || type === 'warning' ? 'M12 6v7M12 17.5v.1' : 'm6 12.5 4 4 8-9';
+            el.innerHTML = `<span class="lx-ic"><svg viewBox="0 0 24 24"><path d="${mark}"/></svg></span><b></b><button type="button" aria-label="Đóng">✕</button><span class="lx-pb"><i></i></span>`;
+            el.querySelector('b').textContent = String(message ?? '');
+            const t = { el, left: 5000, t0: Date.now() };
+            el.querySelector('button').onclick = () => lxDismiss(t);
+            box.appendChild(el); lxToasts.push(t);
+            if (!lxOpen) t.tm = setTimeout(() => lxDismiss(t), t.left);
+            if (lxToasts.length > 3) lxDismiss(lxToasts[0]);
+            lxLayout();
         };
 
         window.showCustomConfirm = function(title, message, isDanger = false) {
@@ -4015,17 +4015,52 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
             container.innerHTML = html;
         }
 
-        window.removePending = function(type, index) {
-            if (type === 'borrow') {
-                pendingBorrowPdaList.splice(index, 1);
-            } else {
-                pendingReturnPdaList.splice(index, 1);
+        // Lucian UX/UI Prompt #470 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#470
+        let lxUndo = null, lxRaf = 0, lxHover = false;
+        function lxHideUndo() {
+            lxUndo = null; lxHover = false; cancelAnimationFrame(lxRaf);
+            document.getElementById('lxUndo')?.classList.remove('is-on');
+        }
+        function lxShowUndo(data) {
+            let btn = document.getElementById('lxUndo');
+            if (!btn) {
+                btn = document.createElement('button'); btn.id = 'lxUndo'; btn.type = 'button';
+                btn.innerHTML = '<span class="lx-rg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" opacity=".2"/><circle class="fg" cx="12" cy="12" r="10"/></svg><b></b></span><span></span>';
+                document.body.appendChild(btn);
+                btn.onpointerenter = btn.onfocus = () => { lxHover = true; };
+                btn.onpointerleave = btn.onblur = () => { lxHover = false; };
+                btn.onclick = () => {
+                    const u = lxUndo; if (!u) return;
+                    const list = u.type === 'borrow' ? pendingBorrowPdaList : pendingReturnPdaList;
+                    const key = JSON.stringify(u.item);
+                    // Không chèn lại nếu danh sách đã bị xoá/gửi, hoặc mã đã được quét lại.
+                    if (list === u.list && !list.some(x => JSON.stringify(x) === key)) list.splice(u.index, 0, u.item);
+                    lxHideUndo(); renderPendingList();
+                };
             }
+            cancelAnimationFrame(lxRaf); lxUndo = data;
+            btn.lastChild.textContent = 'Hoàn tác ' + (typeof data.item === 'string' ? data.item : 'mã vừa bỏ');
+            btn.classList.add('is-on');
+            let left = 5000, last = performance.now(); const C = 2 * Math.PI * 10;
+            (function tick(now) {
+                if (!lxHover) left -= Math.max(0, Math.min(100, now - last));
+                last = now;
+                if (left <= 0) return lxHideUndo();
+                btn.querySelector('.fg').style.strokeDasharray = (C * left / 5000) + ' ' + C;
+                btn.querySelector('b').textContent = Math.ceil(left / 1000);
+                lxRaf = requestAnimationFrame(tick);
+            })(last);
+        }
 
+        window.removePending = function(type, index) {
+            const list = type === 'borrow' ? pendingBorrowPdaList : pendingReturnPdaList;
+            const [item] = list.splice(index, 1);
             renderPendingList();
+            if (item !== undefined) lxShowUndo({ type, index, item, list });
         };
 
         window.clearPendingList = function() {
+            lxHideUndo();
             pendingBorrowPdaList = [];
             pendingReturnPdaList = [];
             renderPendingList();
@@ -4033,6 +4068,7 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
         };
 
         async function executeBatchTransaction(method = 'button') {
+            lxHideUndo();
             if (transactionInProgress) {
                 setConfirmQrStatus('Giao dịch đang được ghi nhận, vui lòng đợi…', 'waiting');
                 return;
@@ -4756,7 +4792,29 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
             if (supervisors.includes(selectedSup)) supSelect.value = selectedSup;
         }
 
-        function applyUnreturnedFilters() {
+        // Lucian UX/UI Prompt #092 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#092
+        function lxLoosen(tbodyId, apply, labels) {
+            const cell = document.querySelector('#' + tbodyId + ' td'); if (!cell) return;
+            const on = Object.keys(labels).map(id => document.getElementById(id)).filter(el => el && el.value);
+            const countWithout = els => {
+                const old = els.map(el => el.value); els.forEach(el => el.value = '');
+                const n = apply(true); els.forEach((el, i) => el.value = old[i]); return n;
+            };
+            let opts = on.map(el => ({ els: [el], name: labels[el.id] + ': ' + (el.selectedOptions ? el.selectedOptions[0].text : el.value), n: countWithout([el]) }))
+                .filter(o => o.n > 0).sort((a, b) => b.n - a.n).slice(0, 3);
+            if (!opts.length && on.length > 1) { const n = countWithout(on); if (n) opts = [{ els: on, name: 'Tất cả bộ lọc', n }]; }
+            const wrap = document.createElement('div'); wrap.className = 'lx-sgs';
+            opts.forEach((o, i) => {
+                const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--i', i);
+                b.innerHTML = 'Bỏ <s></s> <b></b> →';
+                b.querySelector('s').textContent = o.name; b.querySelector('b').textContent = o.n + ' kết quả';
+                b.onclick = () => { o.els.forEach(el => el.value = ''); apply(); };
+                wrap.appendChild(b);
+            });
+            cell.appendChild(wrap);
+        }
+
+        function applyUnreturnedFilters(probe) {
             const keyword = normalizeLogSearch(
                 document.getElementById('searchUnreturned')?.value || ''
             );
@@ -4782,7 +4840,9 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
                 return matchKeyword && matchType && matchTeam && matchSup;
             });
 
+            if (probe === true) return filtered.length;
             renderUnreturned(filtered);
+            if (!filtered.length) lxLoosen('unreturnedFullTable', applyUnreturnedFilters, { searchUnreturned: 'Từ khoá', unreturnedFilterType: 'Loại máy', unreturnedFilterTeam: 'Team', unreturnedFilterSup: 'Sup' });
         }
 
         function setupUnreturnedFilters() {
@@ -4863,7 +4923,7 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
             applyLogFilters();
         }
 
-        function applyLogFilters() {
+        function applyLogFilters(probe) {
             const searchValue = normalizeLogSearch(
                 document.getElementById('logsFilterSearch')?.value || ''
             );
@@ -4914,7 +4974,9 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
             // Log listener already sorts newest first; sort again for stable rendering
             // in case later code invokes the filter with an edited cache.
             filtered.sort((a, b) => Number(b._rawTime || 0) - Number(a._rawTime || 0));
+            if (probe === true) return filtered.length;
             renderLogs(filtered);
+            if (!filtered.length) lxLoosen('logsTable', applyLogFilters, { logsFilterSearch: 'Từ khoá', logsFilterStatus: 'Trạng thái', logsFilterType: 'Loại máy', logsFilterFrom: 'Từ ngày', logsFilterTo: 'Đến ngày' });
 
             const countNode = document.getElementById('logsFilterCount');
             if (countNode) {
@@ -5016,7 +5078,7 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
             return rows;
         }
 
-        function applyInventoryFilters() {
+        function applyInventoryFilters(probe) {
             const keyword = String(document.getElementById('inventorySearch')?.value || '').trim().toLowerCase();
             const status = String(document.getElementById('inventoryStatusFilter')?.value || '');
             const type = String(document.getElementById('inventoryTypeFilter')?.value || '');
@@ -5037,6 +5099,7 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
                 btn.classList.toggle('is-active', btn.dataset.invType === type);
             });
 
+            if (probe === true) return filtered.length;
             const tbody = document.getElementById('inventoryTable');
             const count = document.getElementById('inventoryFilterCount');
             if (count) count.textContent = `${filtered.length}/${inventoryRowsCache.length} mã máy`;
@@ -5044,6 +5107,7 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
 
             if (!filtered.length) {
                 tbody.innerHTML = '<tr><td colspan="6" class="p-8 text-center text-slate-400 font-bold">Chưa có mã máy phù hợp. Hãy thêm mã hoặc nhập danh sách Excel.</td></tr>';
+                lxLoosen('inventoryTable', applyInventoryFilters, { inventorySearch: 'Từ khoá', inventoryStatusFilter: 'Trạng thái', inventoryTypeFilter: 'Loại máy' });
                 return;
             }
 
@@ -6797,5 +6861,32 @@ html[data-view=desktop].tb-tight body>aside h1,html[data-view=desktop].tb-tight 
   if(document.fonts)document.fonts.ready.then(fit);
 })();
 </script>
+<style id="lx-ui">
+#toastContainer{display:block;height:0;pointer-events:auto}
+.lx-t{position:absolute;left:0;right:0;top:0;min-height:56px;display:flex;align-items:center;gap:11px;padding:10px 8px 12px 14px;border-radius:16px;background:#fff;color:#1c1e25;box-shadow:0 0 0 1px #e3e5ea,0 14px 30px -14px rgba(0,0,0,.35);transform-origin:50% 0;transform:translateY(var(--y,0)) scale(var(--s,1));transition:transform .62s cubic-bezier(.3,1.42,.52,1),opacity .26s;--c:#13a886}
+.lx-t.error{--c:#e5484d}.lx-t.warning{--c:#d97706}
+.lx-t.is-in{animation:lx-in .5s cubic-bezier(.34,1.7,.5,1)}
+@keyframes lx-in{from{opacity:0;translate:0 -60px}}
+.lx-t.is-back>*{opacity:0}.lx-t.is-out{opacity:0}
+.lx-ic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+.lx-ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.lx-ic path{stroke-dasharray:18;stroke-dashoffset:18;animation:lx-draw .4s .22s forwards}
+@keyframes lx-draw{to{stroke-dashoffset:0}}
+.lx-t>b{flex:1;font-size:13px;font-weight:600;line-height:1.35}
+.lx-t>button{width:26px;height:26px;border-radius:8px;color:#6b7080}
+.lx-pb{position:absolute;left:16px;right:16px;bottom:0;height:2px}
+.lx-pb i{display:block;height:100%;background:var(--c);transform-origin:0 50%;animation:lx-pb 5s linear forwards}
+@keyframes lx-pb{to{transform:scaleX(0)}}
+.is-paused .lx-pb i{animation-play-state:paused}
+#lxUndo{position:fixed;z-index:190;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 10px;border-radius:22px;background:#1c1e25;color:#fff;font-size:13.5px;font-weight:650;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);transform:translate(-50%,22px) scale(.86);opacity:0;visibility:hidden;transition:transform .45s,opacity .25s,visibility 0s .45s}
+#lxUndo.is-on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.lx-rg{position:relative;width:24px;height:24px;display:grid;place-items:center;font-size:10.5px}
+.lx-rg svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:currentColor;stroke-width:2.4}
+.lx-sgs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.lx-sgs button{min-height:40px;padding:6px 14px;border-radius:14px;background:#eef0f4;color:#3b3f4a;font-weight:700;animation:lx-up .45s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i)*80ms + .1s)}
+.lx-sgs s{text-decoration-color:#e5484d}.lx-sgs b{color:#2563eb}
+@keyframes lx-up{from{opacity:0;transform:translateY(14px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.lx-t,.lx-t *,#lxUndo,.lx-sgs button{animation:none!important;transition:none!important}.lx-pb{display:none}.lx-ic path{stroke-dashoffset:0}}
+</style>
 </body>
 </html>
