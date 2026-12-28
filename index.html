@@ -1588,30 +1588,17 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
 
                         <!-- Kịch bản quy trình: demo tự chạy; khi quét thật sẽ nhảy đúng bước -->
                         <div class="ops-gif-stage ops-scene" id="opsScene" data-step="1" aria-hidden="true">
-<div class="hx">
-  <span id="opsTag">QUY TRÌNH BÀN GIAO</span>
-  <b id="opsCap">Bước 1: Quét Ops ID của Ops</b>
-  <div class="hx-orbit">
-    <i class="dot" style="--i:0"></i><i class="dot" style="--i:1"></i><i class="dot" style="--i:2"></i><i class="dot" style="--i:3"></i><i class="dot" style="--i:4"></i><i class="dot" style="--i:5"></i><i class="dot" style="--i:6"></i><i class="dot" style="--i:7"></i><i class="dot" style="--i:8"></i><i class="dot" style="--i:9"></i><i class="dot" style="--i:10"></i><i class="dot" style="--i:11"></i>
-    <div class="hx-pda">
-      <div class="hx-screen">
-        <svg class="i-id" viewBox="0 0 48 48"><path d="M6 10h36v28H6zM17 21a4 4 0 1 0 .1 0M11 33c2-7 10-7 12 0M28 20h9M28 27h9"/></svg>
-        <svg class="i-bar" viewBox="0 0 48 48"><path d="M8 12v24M13 12v24M20 12v24M24 12v24M31 12v24M37 12v24M40 12v24"/></svg>
-        <svg class="i-qr" viewBox="0 0 48 48"><path d="M8 8h12v12H8zM28 8h12v12H28zM8 28h12v12H8zM28 28h5v5h-5zM36 36h4v4h-4z"/></svg>
-        <svg class="i-move" viewBox="0 0 48 48"><path d="M8 24h30M28 13l11 11-11 11"/></svg>
-        <svg class="i-ok" viewBox="0 0 48 48"><path d="M10 25l10 10 19-21"/></svg>
-        <svg class="i-no" viewBox="0 0 48 48"><path d="M13 13l22 22M35 13L13 35"/></svg>
-        <u class="hx-laser"></u>
-      </div>
-      <em></em>
-    </div>
+<!-- Lucian UX/UI Prompt #087 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#087 -->
+<div class="u087">
+  <div class="u087-h"><small id="opsTag">QUY TRÌNH BÀN GIAO</small><b id="opsCap">Bước 1: Quét Ops ID của Ops</b></div>
+  <div class="u087-who"><strong id="opsBubName">Ops5509</strong><span id="opsBubSub">Mã nhân viên</span><span id="chipText">MT93 22 → 21</span></div>
+  <div class="u087-trk">
+    <span class="u087-line"><i></i></span>
+    <span class="u087-dots"><span class="dot h1"></span><span class="dot h1"></span><span class="dot h1"></span><span class="dot h1"></span><span class="dot h1"></span><span class="dot h1"></span><span class="dot h2"></span><span class="dot h2"></span><span class="dot h2"></span><span class="dot h2"></span><span class="dot h2"></span><span class="dot h2"></span></span>
+    <span class="u087-truck"><svg viewBox="0 0 44 34"><rect x="12" y="1" width="20" height="32" rx="4" fill="var(--dev)"/><rect x="15" y="5" width="14" height="19" rx="2" fill="#fff"/><path d="M18 10v9M21 10v9M24 10v9M26 10v9" stroke="#16151b"/><circle cx="22" cy="28.5" r="2" fill="#fff"/></svg><span class="u087-flag"><svg viewBox="0 0 14 14"><path d="M3 7.4l2.6 2.6L11 4.6"/></svg></span></span>
   </div>
-  <div class="hx-lane">
-    <div class="hx-end adm"><strong>Admin</strong><small>Kho thiết bị</small></div>
-    <div class="hx-wire"><s></s><s></s><s></s></div>
-    <div class="hx-end ops"><strong id="opsBubName">Ops5509</strong><small id="opsBubSub">Mã nhân viên</small></div>
-  </div>
-  <div class="hx-chip"><span id="chipText">MT93 22 → 21</span></div>
+  <div class="u087-labs"><span class="h1">Ops ID</span><span class="h1">Mã PDA</span><span class="h1">QR</span><span class="h1">Giao máy</span><span class="h1">Ops nhận</span><span class="h1">Kiểm tra</span><span class="h2">Đưa máy</span><span class="h2">Nhận máy</span><span class="h2">Mã máy</span><span class="h2">Ops ID</span><span class="h2">Kiểm tra</span><span class="h2">QR</span></div>
+  <ol class="u087-log" aria-label="Nhật ký bàn giao"></ol>
 </div>
                         </div>
                     </section>
@@ -6627,70 +6614,77 @@ html[data-view=desktop].tb-tight body>aside h1,html[data-view=desktop].tb-tight 
 @keyframes lx-up{from{opacity:0;transform:translateY(14px) scale(.95)}}
 @media (prefers-reduced-motion:reduce){.lx-t,.lx-t *,#lxUndo,.lx-sgs button{animation:none!important;transition:none!important}.lx-pb{display:none}.lx-ic path{stroke-dashoffset:0}}
 </style>
-<style id="hx">
-.ops-scene .hx{position:absolute;inset:0;container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px;border-radius:inherit;overflow:hidden;background:#17213a;color:#fff;text-align:center}
-.hx #opsTag{font-size:11px;font-weight:700;color:#9fb0d0}
-.hx #opsCap{font-size:clamp(13px,5cqw,18px);font-weight:800;line-height:1.3}
-.hx-orbit{--r:min(36cqw,25cqh);position:relative;width:calc(var(--r)*2);height:calc(var(--r)*2);flex:none}
-.ops-scene .hx .dot{position:absolute;left:calc(50% - 3px);top:calc(50% - 9px);width:6px;height:18px;border-radius:3px;background:#34415f;transform:rotate(calc(var(--i)*30deg)) translateY(calc(9px - var(--r)));transition:background .3s,box-shadow .3s}
-.ops-scene .hx .dot.done{background:color-mix(in srgb,var(--dev) 60%,#17213a)}
-.ops-scene .hx .dot.on{background:var(--dev);box-shadow:0 0 14px 2px var(--dev)}
-.hx-pda{position:absolute;left:50%;top:50%;height:72%;aspect-ratio:10/17;transform:translate(-50%,-50%) rotate(var(--tilt,0deg));transition:transform .7s cubic-bezier(.34,1.56,.64,1);background:#e8ecf5;border:3px solid var(--dev);border-radius:18px;padding:8px 7px 4px;display:flex;flex-direction:column;box-shadow:0 18px 36px -12px #000}
-.hx-screen{position:relative;flex:1;border-radius:10px;background:#0c1224;overflow:hidden}
-.hx-screen svg{position:absolute;inset:18%;width:64%;height:64%;fill:none;stroke:var(--dev);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:opacity .25s,transform .4s cubic-bezier(.34,1.7,.5,1)}
-.hx-pda em{align-self:center;width:12px;height:12px;margin-top:4px;border-radius:50%;border:2px solid #8a94ac}
-.hx-laser{position:absolute;left:8%;right:8%;top:20%;height:2px;background:#ff4d5e;box-shadow:0 0 10px #ff4d5e;opacity:0;animation:hx-scan 1s ease-in-out infinite alternate}
-@keyframes hx-scan{to{top:80%}}
-.hx-lane{display:flex;align-items:center;gap:8px;width:100%}
-.hx-end{width:34%;padding:7px 4px;border-radius:12px;background:#222f4e;border:2px solid transparent;transition:border-color .3s,transform .4s}
-.hx-end strong,.hx-end small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hx-end strong{font-size:13px}.hx-end small{font-size:10.5px;color:#9fb0d0}
-.hx-wire{flex:1;display:flex;justify-content:space-around}
-.hx-wire s{width:8px;height:8px;border-top:2px solid var(--dev);border-right:2px solid var(--dev);transform:rotate(var(--dir,45deg));animation:hx-flow 1.2s infinite}
-.hx-wire s:nth-child(2){animation-delay:.2s}.hx-wire s:nth-child(3){animation-delay:.4s}
-@keyframes hx-flow{0%,100%{opacity:.2}40%{opacity:1}}
-.hx-chip{font-size:12px;font-weight:800;padding:5px 14px;border-radius:99px;background:#222f4e;visibility:hidden}
-.ops-scene.is-spark .hx-pda{filter:drop-shadow(0 0 16px var(--dev))}
-.ops-scene.is-paused .hx-wire s{animation-play-state:paused}
-.ops-scene[data-step="1"] .i-id,.ops-scene[data-step="10"] .i-id{opacity:1;transform:none}
-.ops-scene[data-step="2"] .i-bar,.ops-scene[data-step="9"] .i-bar,.ops-scene[data-step="11"] .i-bar{opacity:1;transform:none}
-.ops-scene[data-step="3"] .i-qr,.ops-scene[data-step="12"] .i-qr{opacity:1;transform:none}
-.ops-scene[data-step="4"] .i-move,.ops-scene[data-step="7"] .i-move{opacity:1;transform:none}
-.ops-scene[data-step="5"] .i-ok,.ops-scene[data-step="6"] .i-ok,.ops-scene[data-step="8"] .i-ok{opacity:1;transform:none}
-.ops-scene[data-step="2"] .hx-laser,.ops-scene[data-step="9"] .hx-laser{opacity:1}
-.ops-scene[data-step="4"] .hx-pda,.ops-scene[data-step="5"] .hx-pda,.ops-scene[data-step="6"] .hx-pda{--tilt:12deg}
-.ops-scene[data-step="7"] .hx-pda,.ops-scene[data-step="8"] .hx-pda,.ops-scene[data-step="9"] .hx-pda{--tilt:-12deg}
-.ops-scene[data-step="7"] .i-move,.ops-scene[data-step="8"] .i-move{transform:scaleX(-1)}
-.ops-scene[data-step="7"] .hx-wire,.ops-scene[data-step="8"] .hx-wire,.ops-scene[data-step="9"] .hx-wire,.ops-scene[data-step="10"] .hx-wire,.ops-scene[data-step="11"] .hx-wire,.ops-scene[data-step="12"] .hx-wire{flex-direction:row-reverse;--dir:-135deg}
-.ops-scene[data-step="1"] .hx-end.ops,.ops-scene[data-step="5"] .hx-end.ops,.ops-scene[data-step="6"] .hx-end.ops,.ops-scene[data-step="7"] .hx-end.ops,.ops-scene[data-step="10"] .hx-end.ops{border-color:var(--dev);transform:translateY(-3px)}
-.ops-scene[data-step="2"] .hx-end.adm,.ops-scene[data-step="3"] .hx-end.adm,.ops-scene[data-step="8"] .hx-end.adm,.ops-scene[data-step="9"] .hx-end.adm,.ops-scene[data-step="11"] .hx-end.adm,.ops-scene[data-step="12"] .hx-end.adm{border-color:var(--dev);transform:translateY(-3px)}
-.ops-scene[data-step="4"] .hx-chip,.ops-scene[data-step="5"] .hx-chip,.ops-scene[data-step="6"] .hx-chip{visibility:visible}
-.ops-scene.is-error .hx-pda{--dev:#ff4d5e;animation:hx-shake .4s 2}
-.ops-scene.is-error .hx-screen svg{opacity:0}
-.ops-scene.is-error .hx-screen .i-no{opacity:1;transform:none}
-.ops-scene.is-error .hx-laser{opacity:0}
-@keyframes hx-shake{25%{margin-left:-7px}75%{margin-left:7px}}
-@media (prefers-reduced-motion:reduce){.hx *{animation:none!important;transition:none!important}}
-/* motion: một đường cong chung, lần lượt vạch -> biểu tượng -> trạm */
-.hx{--e:cubic-bezier(.2,0,0,1);--L:calc(var(--r,30cqw) * -.3);--R:calc(var(--r,30cqw) * .3)}
-.hx-orbit{--L:calc(var(--r) * -.3);--R:calc(var(--r) * .3)}
-.ops-scene .hx .dot{transition:background .2s var(--e),box-shadow .2s var(--e)}
-.hx-pda{translate:var(--L) 0;transition:transform .35s var(--e),translate .35s var(--e),filter .2s}
-.hx-screen svg{transition:opacity .15s ease-in,transform .15s ease-in}
-.ops-scene .hx-screen svg{transition-delay:0s}
-.hx-end{transition:border-color .25s var(--e) .16s,transform .3s var(--e) .16s}
-.ops-scene[data-step="5"] .hx-pda,.ops-scene[data-step="6"] .hx-pda{translate:var(--R) 0}
-.ops-scene[data-step="4"] .hx-pda{translate:var(--R) 0;animation:hx-go .7s var(--e) .08s both}
-.ops-scene[data-step="7"] .hx-pda{animation:hx-back .7s var(--e) .08s both}
-@keyframes hx-go{0%{translate:var(--L) 0}50%{translate:0 -22px;scale:1.08}100%{translate:var(--R) 0}}
-@keyframes hx-back{0%{translate:var(--R) 0}50%{translate:0 -22px;scale:1.08}100%{translate:var(--L) 0}}
-.hx-screen .i-ok path{stroke-dasharray:50;stroke-dashoffset:50}
-.ops-scene[data-step="1"] .hx-screen .i-id,.ops-scene[data-step="10"] .hx-screen .i-id,.ops-scene[data-step="2"] .hx-screen .i-bar,.ops-scene[data-step="9"] .hx-screen .i-bar,.ops-scene[data-step="11"] .hx-screen .i-bar,.ops-scene[data-step="3"] .hx-screen .i-qr,.ops-scene[data-step="12"] .hx-screen .i-qr,.ops-scene[data-step="4"] .hx-screen .i-move,.ops-scene[data-step="7"] .hx-screen .i-move,.ops-scene[data-step="5"] .hx-screen .i-ok,.ops-scene[data-step="6"] .hx-screen .i-ok,.ops-scene[data-step="8"] .hx-screen .i-ok{transition:opacity .25s var(--e) .08s,transform .3s var(--e) .08s}
-.ops-scene[data-step="5"] .i-ok path,.ops-scene[data-step="6"] .i-ok path,.ops-scene[data-step="8"] .i-ok path{animation:hx-draw .35s var(--e) .16s forwards}
-@keyframes hx-draw{to{stroke-dashoffset:0}}
-.ops-scene.is-error .hx-pda{animation:hx-shake .38s ease-in-out}
-@keyframes hx-shake{0%,100%{margin-left:0}20%,60%{margin-left:-12px}40%,80%{margin-left:12px}}
-@media (prefers-reduced-motion:reduce){.hx *{animation:none!important;transition:none!important}.hx-screen .i-ok path{stroke-dashoffset:0}}
+<style id="u087">
+.ops-scene .u087{--dev:inherit;position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 16px 12px;border-radius:inherit;background:#fff;overflow:hidden;text-align:left;box-sizing:border-box}
+.u087-h small{display:block;font-size:12px;font-weight:700;color:#8a8f9c}
+.u087-h b{display:block;margin-top:3px;font-size:18px;font-weight:850;letter-spacing:-.02em;min-height:2.6em;line-height:1.3}
+.u087-who{display:flex;gap:8px;align-items:center;font-size:12px;color:#8a8f9c;white-space:nowrap}
+.u087-who strong{color:#16151b;overflow:hidden;text-overflow:ellipsis}
+.u087-who #chipText{margin-left:auto;font-weight:800;color:var(--dev)}
+.u087-trk{position:relative;height:64px;flex:none;margin:10px 14px 0}
+.u087-line{position:absolute;left:8px;right:8px;top:42px;height:4px;border-radius:2px;background:#eceef2}
+.u087-line i{position:absolute;inset:0;border-radius:inherit;background:var(--dev);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 1s cubic-bezier(.5,0,.2,1)}
+.u087-dots{position:absolute;left:0;right:0;top:36px;display:flex;justify-content:space-between}
+.ops-scene .u087 .dot{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #eceef2;transition:box-shadow .4s .6s}
+.ops-scene .u087 .dot.on,.ops-scene .u087 .dot.done{box-shadow:inset 0 0 0 5px var(--dev)}
+.u087-truck{position:absolute;left:calc(8px + (100% - 16px)*var(--p,0));top:0;width:44px;height:34px;margin-left:-22px;transition:left 1s cubic-bezier(.5,0,.2,1)}
+.u087-truck>svg{width:44px;height:34px;transition:opacity .4s}
+.u087.is-moving .u087-truck>svg{animation:u087-bump .25s ease-in-out infinite}
+@keyframes u087-bump{50%{transform:translateY(-2px) rotate(-1deg)}}
+.u087-flag{position:absolute;left:10px;top:4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#22c3a6;color:#fff;transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1) .2s}
+.u087-flag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.u087.is-done .u087-flag{transform:none}
+.u087.is-done .u087-truck>svg{opacity:.25}
+.u087-labs{display:flex;margin:6px 0 0;font-size:10.5px;font-weight:700;color:#8a8f9c}
+.u087-labs span{flex:1;text-align:center}
+.u087-labs span.on{color:#16151b}
+.ops-scene[data-step="1"] .h2,.ops-scene[data-step="2"] .h2,.ops-scene[data-step="3"] .h2,.ops-scene[data-step="4"] .h2,.ops-scene[data-step="5"] .h2,.ops-scene[data-step="6"] .h2,.ops-scene[data-step="7"] .h1,.ops-scene[data-step="8"] .h1,.ops-scene[data-step="9"] .h1,.ops-scene[data-step="10"] .h1,.ops-scene[data-step="11"] .h1,.ops-scene[data-step="12"] .h1{display:none!important}
+.u087-log{flex:1;min-height:0;margin:14px 0 0;padding:0;list-style:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent)}
+.u087-log li{position:relative;padding:0 0 12px 22px}
+.u087-log li::before{content:"";position:absolute;left:4px;top:5px;width:8px;height:8px;border-radius:50%;background:#d5d8df}
+.u087-log li::after{content:"";position:absolute;left:7.5px;top:17px;bottom:2px;width:1px;background:#d5d8df}
+.u087-log li:first-child::before{background:var(--dev);box-shadow:0 0 0 4px color-mix(in srgb,var(--dev) 22%,transparent)}
+.u087-log li.new{animation:u087-in .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes u087-in{from{opacity:0;transform:translateY(-14px)}}
+.u087-log b{display:block;font-size:13.5px;font-weight:750}
+.u087-log small{display:block;margin-top:2px;font-size:12px;color:#8a8f9c}
+.ops-scene.is-error .u087{--dev:#e5484d}
+.ops-scene.is-error .u087-truck{animation:u087-shake .38s ease-in-out}
+@keyframes u087-shake{20%,60%{margin-left:-32px}40%,80%{margin-left:-12px}}
+.ops-scene.is-paused .u087-truck>svg{animation:none}
+@media (prefers-reduced-motion:reduce){.u087 *{animation:none!important;transition:none!important}}
 </style>
+<script>
+(function () {
+  var scene = document.getElementById('opsScene'); if (!scene) return;
+  var root = scene.querySelector('.u087'), log = root.querySelector('.u087-log');
+  var $ = function (id) { return document.getElementById(id); };
+  var cur = 0, err = false, moveT = 0;
+  function add(title, detail) {
+    var li = document.createElement('li'); li.className = 'new';
+    li.innerHTML = '<b></b><small></small>';
+    li.firstChild.textContent = title; li.lastChild.textContent = detail;
+    log.insertBefore(li, log.firstChild);
+    while (log.children.length > 6) log.removeChild(log.lastChild);
+  }
+  function sync() {
+    var n = +scene.getAttribute('data-step') || 1, bad = scene.classList.contains('is-error');
+    var time = new Date().toLocaleTimeString('vi-VN');
+    if (bad && !err) add('Máy đang được mượn, chặn cấp phát', time);
+    err = bad;
+    if (n === cur) return;
+    if (!cur || (n > 6) !== (cur > 6) || n === 1) log.innerHTML = '';
+    cur = n;
+    root.style.setProperty('--p', ((n - 1) % 6) / 5);
+    root.classList.toggle('is-done', n % 6 === 0);
+    root.classList.add('is-moving'); clearTimeout(moveT);
+    moveT = setTimeout(function () { root.classList.remove('is-moving'); }, 1000);
+    root.querySelectorAll('.u087-labs span').forEach(function (l, k) { l.classList.toggle('on', k === n - 1); });
+    if (!bad) add($('opsCap').textContent.replace(/^Bước \d+: /, ''), time + ', ' + $('opsBubName').textContent);
+  }
+  new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['data-step', 'class'] });
+  sync();
+})();
+</script>
 </body>
 </html>
