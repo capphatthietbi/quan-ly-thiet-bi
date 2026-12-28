@@ -854,7 +854,6 @@
 .data-table-scroll thead{position:static!important}
 .data-table-scroll thead th{position:sticky!important;top:0!important;z-index:30!important;background-clip:border-box!important;background-color:#0f172a!important;color:#fff;box-shadow:0 1px 0 #334155}
 .data-table-scroll thead.bg-slate-800 th{background-color:#1e293b!important}
-.data-table-scroll thead.bg-slate-100 th,.data-table-scroll thead.bg-gray-100 th{background-color:#f1f5f9!important;color:#334155;box-shadow:0 1px 0 #cbd5e1}
 body{font-variant-numeric:tabular-nums}
 h1,h2,h3,h4,th{font-weight:700}
 .pda-code,#borrowPdaInput,#returnPdaInput{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.02em}
@@ -6548,17 +6547,23 @@ html[data-view="mobile"] #btnConfirm{position:sticky;bottom:0;z-index:20}
 .tab-content:not(.hidden)>*{animation:fx-up .6s cubic-bezier(.2,.8,.2,1) backwards}
 .tab-content>:nth-child(2){animation-delay:.09s!important}.tab-content>:nth-child(n+3){animation-delay:.18s!important}
 @keyframes fx-up{from{opacity:0;transform:translateY(26px) scale(.97)}}
-/* 040: menu trái thu gọn */
-html[data-view=desktop] body>aside{position:relative;width:16rem;transition:width .6s var(--sp);overflow:hidden}
-html[data-view=desktop] body>aside.rail{width:76px}
-aside nav{position:relative}
-html[data-view=desktop] aside nav button{position:relative;background:none!important;white-space:nowrap;overflow:hidden;height:46px}
-.fx-hl{position:absolute;left:10px;right:10px;top:0;height:46px;border-radius:14px;background:var(--brand);transform:translateY(var(--y,0));transition:transform .5s var(--sp);pointer-events:none}
-html[data-view=desktop] aside.rail nav button{font-size:0!important}
-html[data-view=desktop] aside.rail nav button i{font-size:17px}
-html[data-view=desktop] aside.rail nav p,html[data-view=desktop] aside.rail h1,html[data-view=desktop] aside.rail h1+p,html[data-view=desktop] aside.rail>div:not(:first-child){visibility:hidden;white-space:nowrap}
-.fx-tog{border:0;background:#ffffff1a;color:#fff;border-radius:10px;height:36px;margin:8px 16px;flex:none}
-html[data-view=mobile] .fx-tog,html[data-view=mobile] .fx-hl{display:none}
+/* menu ngang trên cùng */
+html[data-view=desktop] body{flex-direction:column}
+html[data-view=desktop] body>div.flex-1{height:auto;min-height:0}
+html[data-view=desktop] body>aside{width:100%;flex-direction:row;align-items:center;height:62px}
+html[data-view=desktop] body>aside>div:first-child{display:flex;align-items:center;flex:1;min-width:0;height:100%}
+html[data-view=desktop] body>aside>div:first-child>div{height:100%;flex:none}
+html[data-view=desktop] body>aside>div:last-child{display:flex;align-items:center;gap:10px;border:0;flex:none;padding:0 14px}
+html[data-view=desktop] body>aside>div:last-child>*{margin:0}
+html[data-view=desktop] body>aside>div:last-child>div{display:flex;align-items:center;gap:10px}
+html[data-view=desktop] aside nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:8px}
+html[data-view=desktop] aside nav>*{margin:0!important}
+html[data-view=desktop] aside nav p{display:none}
+html[data-view=desktop] aside nav button:not(.hidden){position:relative;width:auto!important;flex:none;gap:6px;height:44px;padding:0 12px;white-space:nowrap;background:none!important;transition:color .2s!important}
+html[data-view=desktop] body>aside>div:last-child p.uppercase,html[data-view=desktop] #userRoleBadge{display:none}
+.fx-hl{position:absolute;left:0;top:8px;width:var(--w,0);height:44px;border-radius:14px;background:var(--brand);transform:translateX(var(--x,0));transition:transform .5s var(--sp),width .5s var(--sp);pointer-events:none}
+@media (max-width:1439px){html[data-view=desktop] aside nav button:not([aria-current]){font-size:0!important}html[data-view=desktop] aside nav button i{font-size:16px}html[data-view=desktop] body>aside h1,html[data-view=desktop] body>aside h1+p{display:none}}
+html[data-view=mobile] .fx-hl{display:none}
 /* 041: thanh dưới có khuyết tròn trên mobile */
 .fx-bub{display:none}
 html[data-view=mobile] body>aside{--x:40px;background:none!important;box-shadow:none}
@@ -6594,10 +6599,8 @@ html[data-view=mobile] .fx-k kbd,html[data-view=mobile] .fx-k span{display:none}
   var esc = function (v) { return String(v || '').replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
 
   // 040 + 041: điểm đánh dấu trượt theo mục đang chọn
-  var aside = $('body>aside'), nav = aside.querySelector('nav'), hl = el('div', 'fx-hl'), bub = el('span', 'fx-bub'), tog = el('button', 'fx-tog');
-  nav.prepend(hl); aside.append(bub); aside.insertBefore(tog, aside.lastElementChild.previousElementSibling);
-  function rail(v) { aside.classList.toggle('rail', v); tog.textContent = v ? '»' : '«'; tog.setAttribute('aria-label', v ? 'Mở rộng menu' : 'Thu gọn menu'); }
-  tog.onclick = function () { rail(!aside.classList.contains('rail')); }; rail(false);
+  var aside = $('body>aside'), nav = aside.querySelector('nav'), hl = el('div', 'fx-hl'), bub = el('span', 'fx-bub');
+  nav.prepend(hl); aside.append(bub);
   var x = 40, v = 0, target = 40, raf = 0, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function step() {
     v += (target - x) * .16 - v * .42; x += v;
@@ -6611,7 +6614,7 @@ html[data-view=mobile] .fx-k kbd,html[data-view=mobile] .fx-k span{display:none}
     });
     if (!on) return;
     nav.querySelectorAll('button').forEach(function (b) { if (b === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); b.title = b.textContent.trim(); });
-    hl.style.setProperty('--y', on.offsetTop + 'px');
+    hl.style.setProperty('--x', on.offsetLeft + 'px'); hl.style.setProperty('--w', on.offsetWidth + 'px');
     var icon = on.querySelector('i'), r = on.getBoundingClientRect();
     bub.innerHTML = icon ? '<i class="' + icon.className.replace(/text-\S+/g, '') + '"></i>' : '';
     target = r.left + r.width / 2 - aside.getBoundingClientRect().left;
@@ -6668,6 +6671,69 @@ html[data-view=mobile] .fx-k kbd,html[data-view=mobile] .fx-k span{display:none}
   lb.onclick = function (e) { var o = e.target.closest('[data-i]'); if (o) choose(+o.dataset.i); };
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); show(); } });
+})();
+</script>
+<!-- Lucian UX/UI Prompt #039 (adapted) · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039 -->
+<style id="fx-seg">
+.fx-seg{grid-column:1/-1;position:relative;display:flex;justify-self:start;width:100%;max-width:480px;padding:4px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.fx-seg i{position:absolute;left:0;top:4px;bottom:4px;width:var(--w,0);border-radius:999px;background:var(--c,var(--ink));transform:translateX(var(--x,0));transition:transform .5s cubic-bezier(.34,1.45,.64,1),width .5s cubic-bezier(.34,1.45,.64,1),background .3s}
+.fx-seg button{position:relative;flex:1;min-width:0;height:38px;padding:0 6px;border:0;border-radius:999px;background:none;font-weight:700;font-size:13px;color:#475569;white-space:nowrap;transition:color .35s}
+.fx-seg button[aria-checked="true"]{color:#fff}
+tbody.fx-in>tr{animation:fx-side .55s cubic-bezier(.34,1.3,.64,1) backwards}
+tbody.fx-in>tr:nth-child(2){animation-delay:45ms}tbody.fx-in>tr:nth-child(3){animation-delay:90ms}tbody.fx-in>tr:nth-child(4){animation-delay:135ms}tbody.fx-in>tr:nth-child(n+5){animation-delay:180ms}
+@keyframes fx-side{from{opacity:0;transform:translateX(var(--from,40px))}}
+@media (prefers-reduced-motion:reduce){tbody.fx-in>tr,.fx-seg i{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function () {
+  var syncs = [];
+  function seg(id, name, colors) {
+    var sel = document.getElementById(id);
+    if (!sel) return;
+    var box = sel.parentNode, bar = document.createElement('div'), pill = document.createElement('i'), timer;
+    bar.className = 'fx-seg'; bar.setAttribute('role', 'radiogroup'); bar.setAttribute('aria-label', name); bar.append(pill);
+    var btns = Array.prototype.map.call(sel.options, function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'radio');
+      b.textContent = i ? o.text.replace(/\s*\(.*\)/, '') : 'Tất cả';
+      b.onclick = function () { pick(i); };
+      b.onkeydown = function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = (i + d + btns.length) % btns.length; pick(n); btns[n].focus();
+      };
+      bar.append(b); return b;
+    });
+    function sync() {
+      var i = Math.max(0, sel.selectedIndex), b = btns[i];
+      btns.forEach(function (x, k) { x.setAttribute('aria-checked', String(k === i)); x.tabIndex = k === i ? 0 : -1; });
+      pill.style.setProperty('--x', b.offsetLeft + 'px');
+      pill.style.setProperty('--w', b.offsetWidth + 'px');
+      pill.style.setProperty('--c', (colors && colors[i]) || 'var(--ink)');
+    }
+    function pick(i) {
+      var old = sel.selectedIndex;
+      if (i === old) return;
+      var body = sel.closest('.tab-content').querySelector('tbody');
+      sel.selectedIndex = i; sync();
+      if (body) {
+        clearTimeout(timer); body.classList.remove('fx-in'); void body.offsetWidth;
+        body.style.setProperty('--from', (i > old ? 40 : -40) + 'px'); body.classList.add('fx-in');
+        timer = setTimeout(function () { body.classList.remove('fx-in'); }, 800);
+      }
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    box.style.display = 'none';
+    box.parentNode.prepend(bar);
+    new ResizeObserver(sync).observe(bar);
+    syncs.push(sync); sync();
+  }
+  seg('unreturnedFilterType', 'Loại thiết bị');
+  seg('logsFilterType', 'Loại thiết bị');
+  seg('logsFilterStatus', 'Lịch sử mượn trả', ['var(--ink)', 'var(--out)', 'var(--back)']);
+  // Nút "Xóa" gán lại select bằng code, không phát sự kiện: vẽ lại pill sau cú bấm.
+  document.addEventListener('click', function () { setTimeout(function () { syncs.forEach(function (f) { f(); }); }, 0); });
 })();
 </script>
 </body>
