@@ -6759,5 +6759,19 @@ html[data-view=desktop].tb-tight body>aside h1,html[data-view=desktop].tb-tight 
   box.addEventListener('pointermove', function (e) { root.style.setProperty('--mx', e.clientX + 'px'); root.style.setProperty('--my', e.clientY + 'px'); });
 })();
 </script>
+<style id="mobile-nav-fix">
+/* Thanh menu mobile nằm trong bố cục (không nổi), nên không thể đè lên nút */
+html[data-view=mobile] body>aside{position:static!important;order:2;flex:none;--x:0px;background:var(--ink)!important;border-radius:0;box-shadow:none;padding-bottom:env(safe-area-inset-bottom)}
+html[data-view=mobile] body>aside::before,html[data-view=mobile] .fx-bub{display:none!important}
+html[data-view=mobile] body>div.flex-1{order:1;padding-bottom:0!important}
+html[data-view=mobile] body>aside nav{padding:4px!important;scrollbar-width:none}
+html[data-view=mobile] body>aside nav::-webkit-scrollbar{display:none}
+html[data-view=mobile] body>aside nav button{min-height:48px!important;padding:4px 6px!important;gap:2px!important;font-size:10.5px!important;line-height:1.15;border-radius:12px}
+html[data-view=mobile] body>aside nav button[aria-current]{background:var(--brand)!important;color:#fff!important}
+html[data-view=mobile] body>aside nav button[aria-current] i{opacity:1!important;color:#fff!important}
+html[data-view=mobile] body>aside{height:auto!important;min-height:0!important}
+html[data-view=mobile] body>aside>div:not(:first-child){display:none!important}
+html[data-view=mobile] body>aside>div:first-child,html[data-view=mobile] body>aside nav{height:auto!important;min-height:0!important;flex:0 1 auto;margin:0!important}
+</style>
 </body>
 </html>
